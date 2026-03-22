@@ -4,152 +4,47 @@
 
 ---
 
-## Phase 1 — Project Scaffold
+## Phase 1 — Project Scaffold ✅ DONE
 
-- [ ] **Create Vite + React + TypeScript project**
-  ```bash
-  npm create vite@latest . -- --template react-ts
-  ```
-
-- [ ] **Install core dependencies**
-  ```bash
-  npm install
-  ```
-
-- [ ] **Install Tailwind CSS v4 + Vite plugin**
-  ```bash
-  npm install tailwindcss @tailwindcss/vite
-  ```
-
-- [ ] **Install React Router v6**
-  ```bash
-  npm install react-router-dom
-  ```
-
-- [ ] **Install TanStack Query**
-  ```bash
-  npm install @tanstack/react-query
-  ```
-
-- [ ] **Install Supabase JS client**
-  ```bash
-  npm install @supabase/supabase-js
-  ```
-
-- [ ] **Install Papa Parse (CSV parsing)**
-  ```bash
-  npm install papaparse
-  npm install -D @types/papaparse
-  ```
-
-- [ ] **Install Lucide React (icons)**
-  ```bash
-  npm install lucide-react
-  ```
+- [x] **Create Vite + React + TypeScript project**
+- [x] **Install core dependencies**
+- [x] **Install Tailwind CSS v4 + Vite plugin**
+- [x] **Install React Router v6**
+- [x] **Install TanStack Query**
+- [x] **Install Supabase JS client**
+- [x] **Install Papa Parse (CSV parsing)**
+- [x] **Install Lucide React (icons)**
 
 ---
 
-## Phase 2 — Configuration
+## Phase 2 — Configuration ✅ DONE
 
-- [ ] **Update `vite.config.ts`** — Add Tailwind v4 plugin
-  ```ts
-  import { defineConfig } from 'vite'
-  import react from '@vitejs/plugin-react'
-  import tailwindcss from '@tailwindcss/vite'
-
-  export default defineConfig({
-    plugins: [react(), tailwindcss()],
-  })
-  ```
-
-- [ ] **Create `src/index.css`** — Full theme with CSS variables
-  - Import Google Fonts (Inter, JetBrains Mono)
-  - `@import "tailwindcss"`
-  - `@variant dark` rule
-  - `:root` light mode tokens
-  - `.dark` dark mode tokens
-  - `@theme inline` block with all custom tokens
-  - See STYLE_GUIDE.md Section 3.3 for full CSS
-
-- [ ] **Create `.env` file** (never commit this)
-  ```bash
-  VITE_SUPABASE_URL=https://your-project.supabase.co
-  VITE_SUPABASE_ANON_KEY=your-anon-key-here
-  ```
-
-- [ ] **Add `.env` to `.gitignore`**
-  ```bash
-  echo ".env" >> .gitignore
-  ```
+- [x] **Update `vite.config.ts`** — Tailwind v4 plugin + path alias
+- [x] **Create `src/index.css`** — Full theme with CSS variables
+- [x] **Create `.env` file** (template created — add your Supabase credentials)
+- [x] **Add `.env` to `.gitignore`**
 
 ---
 
-## Phase 3 — shadcn/ui Setup
+## Phase 3 — shadcn/ui Setup ✅ DONE
 
-- [ ] **Initialize shadcn/ui** (Tailwind v4 compatible)
-  ```bash
-  npx shadcn@latest init
-  ```
-  - Style: Default
-  - Base color: Neutral (or custom)
-  - CSS variables: Yes
-
-- [ ] **Install commonly needed components**
-  ```bash
-  npx shadcn@latest add button
-  npx shadcn@latest add input
-  npx shadcn@latest add select
-  npx shadcn@latest add dialog
-  npx shadcn@latest add dropdown-menu
-  npx shadcn@latest add table
-  npx shadcn@latest add card
-  npx shadcn@latest add badge
-  npx shadcn@latest add toast
-  ```
+- [x] **Initialize shadcn/ui** (Tailwind v4 compatible)
+- [x] **Install components**: button, input, select, dialog, dropdown-menu, table, card, badge, sonner
 
 ---
 
-## Phase 4 — Initial File Structure
+## Phase 4 — Initial File Structure ✅ DONE
 
-- [ ] **Create Supabase client singleton** — `src/lib/supabaseClient.ts`
-  ```ts
-  import { createClient } from '@supabase/supabase-js'
-
-  const supabaseUrl = import.meta.env.VITE_SUPABASE_URL
-  const supabaseAnonKey = import.meta.env.VITE_SUPABASE_ANON_KEY
-
-  export const supabase = createClient(supabaseUrl, supabaseAnonKey)
-  ```
-
-- [ ] **Create `src/lib/` directory** (if not exists)
-  - `supabaseClient.ts`
-  - `csvAdapters.ts` (later)
-
-- [ ] **Create `src/hooks/` directory**
-  - `useTheme.ts` — See STYLE_GUIDE.md Section 10
-
-- [ ] **Create `src/components/` directory**
-  - `Layout/` — App shell with sidebar
-  - `ui/` — shadcn components auto-generated
-
-- [ ] **Create `src/pages/` directory**
-  - `Dashboard.tsx`
-  - `Bills.tsx`
-  - `Transactions.tsx`
-  - `Upload.tsx`
-  - `Accounts.tsx`
-  - `Login.tsx`
-
-- [ ] **Set up React Router in `src/App.tsx`**
-  - Root layout with sidebar
-  - Protected route wrapper
-  - Routes: `/login`, `/dashboard`, `/bills`, `/transactions`, `/upload`, `/accounts`
-
-- [ ] **Wrap app with QueryClientProvider** in `main.tsx`
+- [x] **Create Supabase client singleton** — `src/lib/supabaseClient.ts`
+- [x] **Create `src/hooks/useTheme.ts`**
+- [x] **Create `src/components/Layout/Sidebar.tsx`**
+- [x] **Create page components**: Dashboard, Bills, Transactions, Upload, Accounts, Login
+- [x] **Set up React Router in `src/App.tsx`**
+- [x] **Wrap app with QueryClientProvider** in `main.tsx`
 
 ---
 
-## Phase 5 — Supabase Setup (Manual)
+## Phase 5 — Supabase Setup (Manual — YOU NEED TO DO THIS)
 
 These steps require your Supabase account:
 
@@ -161,7 +56,11 @@ These steps require your Supabase account:
 - [ ] **Get API credentials**
   - Settings → API → Copy Project URL
   - Settings → API → Copy anon public key
-  - Add both to `.env`
+  - Update `.env` with your actual credentials:
+    ```
+    VITE_SUPABASE_URL=https://your-project.supabase.co
+    VITE_SUPABASE_ANON_KEY=your-anon-key-here
+    ```
 
 - [ ] **Run schema SQL** (Section 3 of SPEC.md)
   - SQL Editor → Run `CREATE TABLE` for all 6 tables:
@@ -182,37 +81,24 @@ These steps require your Supabase account:
 
 ---
 
-## Quick Reference — All Install Commands
+## Running the App
 
 ```bash
-# Core
-npm create vite@latest . -- --template react-ts
-npm install
+# Start dev server
+npm run dev
 
-# All dependencies at once
-npm install tailwindcss @tailwindcss/vite \
-  react-router-dom \
-  @tanstack/react-query \
-  @supabase/supabase-js \
-  papaparse \
-  lucide-react
-
-# Types
-npm install -D @types/papaparse
-
-# shadcn/ui
-npx shadcn@latest init
-npx shadcn@latest add button input select dialog dropdown-menu table card badge toast
+# Build for production
+npm run build
 ```
 
 ---
 
-## Next Steps After Init
+## Next Steps After Supabase Setup
 
 1. Build **Phase 1 — Foundation** (SPEC.md Section 8)
-   - Epic 1.1: Project Scaffold ← You are here
-   - Epic 1.2: Authentication
-   - Epic 1.3: Database and RLS
+   - ~~Epic 1.1: Project Scaffold~~ ✅
+   - Epic 1.2: Authentication (login/signup flow)
+   - Epic 1.3: Database and RLS (run SQL scripts)
 
 2. Then **Phase 2 — Bills Manager** (core feature)
 
@@ -221,3 +107,32 @@ npx shadcn@latest add button input select dialog dropdown-menu table card badge 
 4. Then **Phase 4 — Dashboard**
 
 5. Then **Phase 5 — Credit Card View**
+
+---
+
+## Current File Structure
+
+```
+src/
+├── components/
+│   ├── Layout/
+│   │   ├── Sidebar.tsx
+│   │   └── index.ts
+│   └── ui/           # shadcn components
+├── hooks/
+│   └── useTheme.ts
+├── lib/
+│   ├── supabaseClient.ts
+│   └── utils.ts     # shadcn utils
+├── pages/
+│   ├── Accounts.tsx
+│   ├── Bills.tsx
+│   ├── Dashboard.tsx
+│   ├── Login.tsx
+│   ├── Transactions.tsx
+│   └── Upload.tsx
+├── App.tsx
+├── index.css
+├── main.tsx
+└── vite-env.d.ts
+```
